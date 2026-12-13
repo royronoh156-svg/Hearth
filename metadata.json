@@ -1,0 +1,8 @@
+{
+  "name": "Hearth",
+  "description": "Private family messaging using only @usernames instead of phone numbers.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record owned exclusively by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user ID."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Unique lowercase family handle used instead of a phone number."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Friendly display name shown to family members."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Private Google account email address isolated from other users."
+        },
+        "avatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Avatar theme preset key."
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Short availability or family status note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "email",
+        "avatarKey",
+        "bio",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameRecord": {
+      "title": "UsernameRecord",
+      "description": "Public handle lookup document containing zero PII so family members can find each other strictly by username.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Normalized lowercase handle matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Public display name."
+        },
+        "avatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Avatar theme preset key."
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Short family status note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarKey",
+        "bio",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FamilyContact": {
+      "title": "FamilyContact",
+      "description": "A saved family member in a user's private username directory.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "contactUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Saved family member UID."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Family member's @username."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Family member's display name."
+        },
+        "relationLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "description": "Optional relation label such as Mom, Brother, or Aunt."
+        },
+        "avatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Avatar theme preset key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "contactUid",
+        "username",
+        "displayName",
+        "relationLabel",
+        "avatarKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserChatSummary": {
+      "title": "UserChatSummary",
+      "description": "Per-user inbox entry for fast, isolated conversation listing.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID of this inbox entry."
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced conversation document ID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["dm", "group"],
+          "description": "Direct message or family group conversation."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Conversation title or peer display name."
+        },
+        "peerUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Peer UID for direct messages, empty string for groups."
+        },
+        "peerUsername": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Peer @username for direct messages, empty string for groups."
+        },
+        "peerAvatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Avatar preset key."
+        },
+        "memberCount": {
+          "type": "integer",
+          "description": "Number of active participants."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Preview of the latest message."
+        },
+        "lastMessageSenderUsername": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Username of the latest message sender."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest message."
+        },
+        "unreadCount": {
+          "type": "integer",
+          "description": "Unread message counter for the owner."
+        },
+        "isMuted": {
+          "type": "boolean",
+          "description": "Whether notifications are muted by the owner."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned by the owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "conversationId",
+        "type",
+        "title",
+        "peerUid",
+        "peerUsername",
+        "peerAvatarKey",
+        "memberCount",
+        "lastMessageText",
+        "lastMessageSenderUsername",
+        "lastMessageAt",
+        "unreadCount",
+        "isMuted",
+        "isPinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Shared conversation metadata header.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Conversation ID matching the document ID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["dm", "group"],
+          "description": "Conversation mode."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Group name or 'Direct Message'."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Creator UID."
+        },
+        "createdByUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Creator @username."
+        },
+        "memberCount": {
+          "type": "integer",
+          "description": "Active member count."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Latest message preview."
+        },
+        "lastMessageSenderUsername": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Latest message sender @username."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "createdByUid",
+        "createdByUsername",
+        "memberCount",
+        "lastMessageText",
+        "lastMessageSenderUsername",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationMember": {
+      "title": "ConversationMember",
+      "description": "Master Gate membership subcollection record governing access to conversation messages.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent conversation ID."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Member UID matching document ID."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Member @username."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Member display name."
+        },
+        "avatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Avatar preset key."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member"],
+          "description": "Role inside the conversation."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when joined."
+        }
+      },
+      "required": [
+        "conversationId",
+        "uid",
+        "username",
+        "displayName",
+        "avatarKey",
+        "role",
+        "joinedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent conversation ID."
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Sender Firebase Auth UID."
+        },
+        "senderUsername": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Sender @username."
+        },
+        "senderDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Sender display name."
+        },
+        "senderAvatarKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Sender avatar preset key."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "description": "Message body text or optional media caption."
+        },
+        "attachmentKind": {
+          "type": "string",
+          "enum": ["none", "image", "audio", "file"],
+          "description": "Type of media attachment."
+        },
+        "attachmentName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Original sanitized filename."
+        },
+        "attachmentMime": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "MIME type of the uploaded attachment."
+        },
+        "attachmentSize": {
+          "type": "integer",
+          "description": "Attachment file size in bytes."
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^(|/api/media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_\\-]+\\?token=[a-f0-9]+)$",
+          "description": "Authenticated media endpoint URL."
+        },
+        "replyToId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Optional quoted message ID."
+        },
+        "replyToUsername": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Optional quoted sender @username."
+        },
+        "replyToPreview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140,
+          "description": "Optional quoted message preview."
+        },
+        "isEdited": {
+          "type": "boolean",
+          "description": "Whether the sender edited this message."
+        },
+        "isDeleted": {
+          "type": "boolean",
+          "description": "Whether the sender unsent this message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "conversationId",
+        "senderUid",
+        "senderUsername",
+        "senderDisplayName",
+        "senderAvatarKey",
+        "text",
+        "attachmentKind",
+        "attachmentName",
+        "attachmentMime",
+        "attachmentSize",
+        "attachmentUrl",
+        "replyToId",
+        "replyToUsername",
+        "replyToPreview",
+        "isEdited",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user account documents strictly accessible only by the owner."
+    },
+    "/usernames/{username}": {
+      "schema": {
+        "$ref": "#/entities/UsernameRecord"
+      },
+      "description": "Public zero-PII username registry enabling direct handle lookup without phone numbers."
+    },
+    "/users/{userId}/contacts/{contactUid}": {
+      "schema": {
+        "$ref": "#/entities/FamilyContact"
+      },
+      "description": "User's saved family username directory."
+    },
+    "/users/{userId}/chats/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/UserChatSummary"
+      },
+      "description": "Per-user inbox list of active direct and family group conversations."
+    },
+    "/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Conversation metadata documents accessible only to verified members."
+    },
+    "/conversations/{conversationId}/members/{memberUid}": {
+      "schema": {
+        "$ref": "#/entities/ConversationMember"
+      },
+      "description": "Master Gate membership subcollection for each conversation."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages belonging to a conversation, gated by membership in the parent conversation."
+    }
+  }
+}
